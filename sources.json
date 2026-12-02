@@ -1,0 +1,19 @@
+[
+  {"name": "OpenAI 官方新闻", "url": "https://openai.com/news/rss.xml", "tier": "official", "category": "模型与产品"},
+  {"name": "Google AI 官方博客", "url": "https://blog.google/technology/ai/rss/", "tier": "official", "category": "模型与产品"},
+  {"name": "Anthropic 官方新闻与研究", "type": "anthropic_sitemap", "url": "https://www.anthropic.com/sitemap.xml", "tier": "official", "category": "模型与产品"},
+  {"name": "GitHub Changelog", "url": "https://github.blog/changelog/feed/", "tier": "official", "category": "开发工具"},
+  {"name": "Codex Releases", "url": "https://github.com/openai/codex/releases.atom", "tier": "official", "category": "开发工具"},
+  {"name": "Claude Code Releases", "url": "https://github.com/anthropics/claude-code/releases.atom", "tier": "official", "category": "开发工具"},
+  {"name": "Transformers Releases", "url": "https://github.com/huggingface/transformers/releases.atom", "tier": "official", "category": "开源项目"},
+  {"name": "arXiv cs.AI", "url": "https://export.arxiv.org/rss/cs.AI", "tier": "official", "category": "研究与算力"},
+  {"name": "arXiv cs.LG", "url": "https://export.arxiv.org/rss/cs.LG", "tier": "official", "category": "研究与算力"},
+  {"name": "arXiv cs.CL", "url": "https://export.arxiv.org/rss/cs.CL", "tier": "official", "category": "研究与算力"},
+  {"name": "Karpathy 博客", "url": "https://karpathy.bearblog.dev/feed/", "tier": "expert", "category": "方法与实验"},
+  {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "tier": "expert", "category": "方法与实验"},
+  {"name": "Sebastian Raschka", "url": "https://sebastianraschka.com/rss_feed.xml", "tier": "expert", "category": "方法与实验"},
+  {"name": "Chip Huyen", "url": "https://huyenchip.com/feed.xml", "tier": "expert", "category": "方法与实验"},
+  {"name": "Two Minute Papers", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg", "tier": "community", "category": "研究与算力"},
+  {"name": "Karpathy YouTube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ", "tier": "expert", "category": "方法与实验"},
+  {"name": "Hacker News 热门", "url": "https://news.ycombinator.com/rss", "tier": "community", "category": "社区实践"}
+]

@@ -1,0 +1,64 @@
+name: Global AI Tech Radar
+
+on:
+  schedule:
+    - cron: '15 7,15 * * *'
+      timezone: Asia/Shanghai
+    - cron: '15 23 * * *'
+      timezone: Asia/Shanghai
+  workflow_dispatch:
+    inputs:
+      send_digest:
+        description: 'Send the daily digest after collecting'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: global-ai-tech-radar
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Check offline behavior
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m unittest discover -s tests -v
+      - name: Collect public sources
+        id: collect
+        run: python main.py --collect
+      - name: Send the daily digest
+        if: (success() || steps.collect.outcome == 'failure') && (github.event.schedule == '15 23 * * *' || inputs.send_digest)
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+        run: python main.py --digest
+      - name: Save run preview
+        if: always() && (github.event.schedule == '15 23 * * *' || inputs.send_digest)
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar-preview
+          path: output/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Persist radar state
+        if: always()
+        run: |
+          git add data/state.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: record radar delivery"
+            git push
+          fi

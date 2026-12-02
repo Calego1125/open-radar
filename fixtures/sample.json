@@ -1,0 +1,31 @@
+{
+  "health": [
+    {"source": "示例官方源", "ok": true, "recent": 2},
+    {"source": "示例社区源", "ok": true, "recent": 1}
+  ],
+  "items": [
+    {
+      "id": "example-1",
+      "title_zh": "示例产品发布新版本",
+      "summary_zh": "这是一条虚构样例，用来检查手机卡片排版。",
+      "why_zh": "打开原文可查看功能边界。",
+      "source": "示例官方源",
+      "url": "https://example.com/official",
+      "tier": "official",
+      "category": "模型与产品",
+      "published_at": "2026-11-05T00:00:00+00:00"
+    },
+    {
+      "id": "example-2",
+      "title_zh": "示例开源项目提供可复现方法",
+      "summary_zh": "这也是虚构样例，展示实践类情报的呈现方式。",
+      "why_zh": "有代码路径，仍需验证性能结论。",
+      "method_zh": "示例：按原文提供的代码和步骤复现。",
+      "source": "示例社区源",
+      "url": "https://example.com/repo",
+      "tier": "community",
+      "category": "社区实践",
+      "published_at": "2026-11-05T00:30:00+00:00"
+    }
+  ]
+}
