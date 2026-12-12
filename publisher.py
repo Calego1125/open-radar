@@ -64,15 +64,13 @@ def build_mobile_card(items: list[dict], eastern: datetime, beijing: datetime, h
 
 def send_to_feishu(card: dict) -> None:
     timestamp = str(int(time.time()))
+    payload = {"msg_type": "interactive", "card": card}
+    if secret := os.getenv("FEISHU_SECRET"):
+        payload.update(timestamp=timestamp, sign=gen_sign(secret, timestamp))
     try:
         response = requests.post(
             os.environ["FEISHU_WEBHOOK_URL"],
-            json={
-                "timestamp": timestamp,
-                "sign": gen_sign(os.environ["FEISHU_SECRET"], timestamp),
-                "msg_type": "interactive",
-                "card": card,
-            },
+            json=payload,
             timeout=15,
         )
     except requests.RequestException as exc:

@@ -315,7 +315,7 @@ def main() -> None:
     if not items:
         print("No qualified items; no Feishu message sent.")
         return
-    for name in ("FEISHU_WEBHOOK_URL", "FEISHU_SECRET"):
+    for name in ("FEISHU_WEBHOOK_URL",):
         if not os.getenv(name):
             raise RuntimeError(f"{name} is missing")
     send_to_feishu(card)

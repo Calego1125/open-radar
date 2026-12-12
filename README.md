@@ -33,8 +33,8 @@ python main.py --check-sources
 
 | Secret | 用途 |
 | --- | --- |
-| `FEISHU_WEBHOOK_URL` | 飞书自定义机器人 Webhook |
-| `FEISHU_SECRET` | 飞书机器人签名密钥 |
+| `FEISHU_WEBHOOK_URL` | 飞书自定义机器人 Webhook；未配置时沿用现有 `BOT_WEBHOOK` |
+| `FEISHU_SECRET` | 仅机器人启用签名校验时配置的密钥 |
 
 没有 `LLM_API_KEY`、`X_BEARER_TOKEN` 或数据库账号的要求。第一次在 **Actions → Global AI Tech Radar → Run workflow** 手动运行时，`send_digest` 保持默认关闭，仅采集并检查日志；需要实际验收投递时再手动勾选。定时运行在 23:15 自动完成当天投递。下载 `radar-preview` artifact 查看卡片与报告，并在手机飞书核对显示和原文链接。
 

@@ -41,7 +41,7 @@ jobs:
       - name: Send the daily digest
         if: (success() || steps.collect.outcome == 'failure') && (github.event.schedule == '15 23 * * *' || inputs.send_digest)
         env:
-          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL || secrets.BOT_WEBHOOK }}
           FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
         run: python main.py --digest
       - name: Save run preview

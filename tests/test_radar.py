@@ -161,6 +161,14 @@ class RadarTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "19021"):
                     publisher.send_to_feishu(card)
 
+    def test_feishu_without_signing_secret_sends_unsigned_card(self):
+        accepted = SimpleNamespace(status_code=200, json=lambda: {"code": 0})
+        with patch.dict(os.environ, {"FEISHU_WEBHOOK_URL": "https://example.com"}, clear=True), \
+             patch("publisher.requests.post", return_value=accepted) as post:
+            publisher.send_to_feishu({"schema": "2.0"})
+        self.assertEqual(post.call_args.kwargs["json"],
+                         {"msg_type": "interactive", "card": {"schema": "2.0"}})
+
 
 if __name__ == "__main__":
     unittest.main()
